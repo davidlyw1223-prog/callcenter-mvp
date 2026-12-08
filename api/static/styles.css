@@ -1,0 +1,126 @@
+:root {
+  --bg: #e6eef0;
+  --ink: #14222b;
+  --muted: #5c6b76;
+  --panel: #f8fbfb;
+  --line: #d3e0e4;
+  --accent: #0c6b58;
+  --accent-ink: #ffffff;
+  --danger: #a61b22;
+  --warn: #8a5a00;
+  --idle: #0c6b58;
+  --busy: #a61b22;
+  --break: #8a5a00;
+  --offline: #6b7780;
+  --shadow: 0 10px 30px rgba(20, 34, 43, 0.06);
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 400px at 10% -10%, #f3fff9 0%, transparent 50%),
+    var(--bg);
+}
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+button.danger { background: var(--danger); }
+button.warn { background: var(--warn); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: white;
+}
+label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 22px;
+  background: #10242c;
+  color: #f4f7f8;
+}
+.top a { color: #d6f5ec; }
+.brand { font-weight: 700; letter-spacing: 0.02em; }
+.brand small { display: block; font-weight: 400; color: #b7c7cf; letter-spacing: 0; }
+.layout { display: grid; grid-template-columns: 180px 1fr; min-height: calc(100vh - 72px); }
+nav { padding: 16px 12px; display: grid; align-content: start; gap: 6px; }
+nav button { text-align: left; background: transparent; color: var(--ink); }
+nav button.active { background: white; box-shadow: var(--shadow); }
+main { padding: 18px 22px 40px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.grid { display: grid; gap: 12px; }
+.grid.two { grid-template-columns: 1.2fr 0.8fr; }
+.row { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.row > * { flex: 1; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  background: #e7eef0;
+}
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--offline); }
+.pill.ok::before, .pill.idle::before { background: var(--idle); }
+.pill.down::before, .pill.busy::before { background: var(--busy); }
+.pill.break::before { background: var(--break); }
+.muted { color: var(--muted); font-size: 13px; }
+.error { color: var(--danger); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.card { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.card b { display: block; font-size: 22px; margin-top: 4px; }
+.token { width: 220px; }
+
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+.phone h2 { margin: 0 0 8px; font-size: 18px; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.keys button { background: white; color: var(--ink); border: 1px solid var(--line); }
+.log {
+  min-height: 72px;
+  background: #10242c;
+  color: #d5e7df;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.call-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.call-actions button { min-width: 72px; }
+.banner {
+  margin: 16px 16px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff7e8;
+  border: 1px solid #efd7a4;
+  color: #5c4308;
+}
+@media (max-width: 900px) {
+  .layout, .phones, .grid.two, .cards { grid-template-columns: 1fr; }
+}

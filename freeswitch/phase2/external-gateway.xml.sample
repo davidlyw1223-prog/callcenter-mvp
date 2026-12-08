@@ -1,0 +1,19 @@
+<!--
+  Phase 2 sample. Not loaded.
+  The MVP renames sip_profiles/external.xml to external.xml.noload so this
+  process does not listen for carrier traffic or pretend a trunk exists.
+
+  A real固话 / 400 / 95 gateway would be a <gateway> on the external profile,
+  with credentials supplied by environment variables, then a dialplan bridge:
+      <action application="bridge" data="sofia/gateway/carrier-a/${destination_number}"/>
+  Dual-vendor 400 transfer to 合力 is a separate call flow (see app/phase2).
+-->
+<include>
+  <gateway name="carrier-sample">
+    <param name="username" value="FROM_ENV"/>
+    <param name="password" value="FROM_ENV"/>
+    <param name="proxy" value="sip.example.invalid"/>
+    <param name="register" value="false"/>
+    <param name="caller-id-in-from" value="true"/>
+  </gateway>
+</include>

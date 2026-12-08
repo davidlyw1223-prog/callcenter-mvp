@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>软电话条</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">软电话条
+      <small>JsSIP → FreeSWITCH WSS</small>
+    </div>
+    <a href="/">返回管理台</a>
+  </header>
+  <div class="banner">
+    第一次使用请用浏览器打开 <a href="https://127.0.0.1:7443" target="_blank" rel="noreferrer">https://127.0.0.1:7443</a>
+    ，信任自签证书。页面打不开是正常的，证书例外留下即可。证书只包含 localhost 和 127.0.0.1。
+    若能注册但没有声音，Chrome 需要关闭 mDNS 隐藏本机地址（见 README）。
+  </div>
+  <div class="phones">
+    <section class="panel phone" id="phone-a"></section>
+    <section class="panel phone" id="phone-b"></section>
+  </div>
+  <script src="/assets/vendor/jssip.min.js"></script>
+  <script src="/assets/softphone.js"></script>
+</body>
+</html>

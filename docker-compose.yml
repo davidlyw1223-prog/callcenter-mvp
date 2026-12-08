@@ -1,0 +1,109 @@
+# Local demo stack. FreeSWITCH, the API, and the webhook sink use the host
+# network so browser WebRTC can reach 127.0.0.1 without Docker's UDP proxy.
+# This is the supported path on Linux. See README for Docker Desktop limits.
+
+name: callcenter-mvp
+
+services:
+  cert-init:
+    build: ./api
+    command: ["python", "-m", "app.gencert"]
+    environment:
+      CERTS_DIR: /certs
+    volumes:
+      - fs-tls:/certs
+    restart: "no"
+
+  freeswitch:
+    build: ./freeswitch
+    network_mode: host
+    depends_on:
+      cert-init:
+        condition: service_completed_successfully
+    environment:
+      FS_ESL_PASSWORD: ${FS_ESL_PASSWORD:-demoEsLpass}
+      EXTERNAL_RTP_IP: ${EXTERNAL_RTP_IP:-127.0.0.1}
+      EXTERNAL_SIP_IP: ${EXTERNAL_SIP_IP:-127.0.0.1}
+      SIP_BIND_IP: ${SIP_BIND_IP:-127.0.0.1}
+      DEFAULT_SIP_PASSWORD: ${DEFAULT_SIP_PASSWORD:-agent1000}
+    volumes:
+      - fs-users:/etc/freeswitch/directory/default
+      - fs-dialplan:/etc/freeswitch/dialplan/default
+      - fs-tls:/etc/freeswitch/tls
+      - fs-ivr:/var/lib/cc/ivr
+    healthcheck:
+      test: ["CMD-SHELL", "fs_cli -p \"$$FS_ESL_PASSWORD\" -x status | grep -E -q 'UP |ready'"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 20s
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    network_mode: host
+    depends_on:
+      freeswitch:
+        condition: service_healthy
+    environment:
+      FS_ESL_HOST: 127.0.0.1
+      FS_ESL_PORT: "8021"
+      FS_ESL_PASSWORD: ${FS_ESL_PASSWORD:-demoEsLpass}
+      WEBHOOK_URL: ${WEBHOOK_URL:-http://127.0.0.1:8090/events}
+      WEBHOOK_MAX_ATTEMPTS: ${WEBHOOK_MAX_ATTEMPTS:-4}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-demo-admin-token}
+      DATABASE_PATH: /data/callcenter.db
+      FS_DIRECTORY_DIR: /fs/directory
+      FS_DIALPLAN_DIR: /fs/dialplan
+      FS_SOUNDS_DIR: /fs/sounds
+      CERTS_DIR: /certs
+      PUBLIC_WSS_URL: ${PUBLIC_WSS_URL:-wss://127.0.0.1:7443}
+      PUBLIC_WS_URL: ${PUBLIC_WS_URL:-ws://127.0.0.1:5066}
+      SIP_DOMAIN: localhost
+      SEED_PASSWORD_1001: ${SEED_PASSWORD_1001:-agent1001}
+      SEED_PASSWORD_1002: ${SEED_PASSWORD_1002:-agent1002}
+      IVR_EXTENSION: "9100"
+      IVR_SOUND_PREFIX: /var/lib/cc/ivr
+    volumes:
+      - cc-data:/data
+      - fs-users:/fs/directory
+      - fs-dialplan:/fs/dialplan
+      - fs-ivr:/fs/sounds
+      - fs-tls:/certs:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; body=urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3).read(); sys.exit(0 if b'synced' in body and b'true' in body else 1)",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 15s
+    restart: unless-stopped
+
+  webhook-sink:
+    build: ./webhook-sink
+    network_mode: host
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=3)",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 3s
+    restart: unless-stopped
+
+volumes:
+  fs-users:
+  fs-dialplan:
+  fs-tls:
+  fs-ivr:
+  cc-data:

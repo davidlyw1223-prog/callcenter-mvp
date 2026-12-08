@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>呼叫中心演示 · 管理台</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">呼叫中心演示
+      <small>本地 FreeSWITCH · 不是生产 CCaaS</small>
+    </div>
+    <div class="row" style="flex:0">
+      <a href="/softphone">打开软电话</a>
+      <input id="token" class="token" value="demo-admin-token" aria-label="管理口令">
+    </div>
+  </header>
+  <div class="layout">
+    <nav>
+      <button data-page="overview" class="active">总览</button>
+      <button data-page="agents">坐席</button>
+      <button data-page="routing">技能与队列</button>
+      <button data-page="ivr">IVR</button>
+      <button data-page="cdrs">话单</button>
+      <button data-page="hooks">回调</button>
+      <button data-page="roadmap">Phase 2</button>
+    </nav>
+    <main id="main"></main>
+  </div>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>
